@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>LUNOR</title>
+  <style>
+    /* ===== 全局設定 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Inter", Helvetica, sans-serif;
+      background-color: #fff5f5;
+    }
+
+    /* ===== Wrapper ===== */
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 1033px;
+      max-width: 1200px;
+      align-items: flex-start;
+      gap: 2px;
+      position: relative;
+      background-color: #fff5f5;
+      margin: 0 auto;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      display: flex;
+      height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background-color: #ffffff;
+      padding: 0 20px;
+    }
+
+    .frame {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rectangle {
+      width: 69px;
+      height: 51px;
+      object-fit: cover;
+    }
+
+    .text-wrapper {
+      font-size: 24px;
+      font-weight: 400;
+      color: #000000;
+    }
+
+    .div {
+      display: flex;
+      width: 397px;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+    }
+
+    .div-wrapper {
+      display: flex;
+      width: 119px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #000000;
+      cursor: pointer;
+    }
+
+    .text-wrapper-2 {
+      font-size: 20px;
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 186px;
+      gap: 10px;
+    }
+
+    .frame-2 {
+      display: flex;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: #000000e3;
+      border-radius: 20px;
+      border: 1px solid #000000;
+      cursor: pointer;
+    }
+
+    .text-wrapper-3 {
+      font-size: 20px;
+      color: #f5f5f5;
+    }
+
+    /* ===== Feature Section ===== */
+    .feature-section {
+      display: flex;
+      padding: 20px 10px 10px 22px;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    .feature-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 0 30px;
+      flex: 1;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .text-wrapper-4 {
+      font-size: 40px;
+      -webkit-text-stroke: 1px #000000;
+      color: #000000;
+    }
+
+    .p {
+      font-size: 20px;
+      color: #000000;
+    }
+
+    .at-LUNOR-every {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    .CTA-BUTTONS {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .frame-3 {
+      display: flex;
+      width: 119px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+      border-radius: 20px;
+      border: 1px solid #dcdcdc;
+      cursor: pointer;
+    }
+
+    .text-wrapper-5 {
+      font-size: 20px;
+      color: #fffdfd;
+    }
+
+    .img {
+      flex: 1;
+      height: 354px;
+      object-fit: cover;
+    }
+
+    /* ===== Product Frames ===== */
+    .frame-4 {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 20px;
+      padding: 40px 0;
+    }
+
+    .frame-5, .frame-11, .frame-13 {
+      display: flex;
+      flex-direction: column;
+      width: 251px;
+      background-color: #fffafa;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .frame-6, .frame-12, .frame-14 {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .rectangle-2, .rectangle-3, .rectangle-4, .rectangle-5 {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .text-wrapper-6, .text-wrapper-9, .text-wrapper-10, .text-wrapper-11 {
+      font-size: 20px;
+      -webkit-text-stroke: 1px #000000;
+      color: #000000;
+      text-align: center;
+    }
+
+    .frame-7, .frame-10 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .text-wrapper-7 {
+      font-size: 15px;
+      color: #000000;
+    }
+
+    .frame-8 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 38px;
+      background-color: #1d1b1b;
+      border-radius: 20px;
+      border: 1px solid #faf4f4;
+      cursor: pointer;
+    }
+
+    .text-wrapper-8 {
+      font-size: 20px;
+      -webkit-text-stroke: 1px #faf5f5;
+      color: #ebebeb;
+    }
+
+    /* ===== Promo & More Section ===== */
+    .rectangle-6 {
+      width: 100%;
+      height: 462px;
+      object-fit: cover;
+      margin: 40px 0;
+    }
+
+    .frame-15 {
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      background-color: #fffafa;
+    }
+
+    .frame-16 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background-color: #fffbfb;
+      border-radius: 20px;
+      border: 1px solid #121111;
+    }
+
+    .frame-17 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .text-wrapper-12 {
+      font-size: 20px;
+      -webkit-text-stroke: 1px #faf5f5;
+      color: #000000;
+    }
+
+    .arrow-right {
+      width: 24px;
+      height: 24px;
+    }
+
+    .rectangle-7 {
+      width: 26px;
+      height: 21px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="header">
+      <div class="frame">
+        <img class="rectangle" src="https://c.animaapp.com/h4C20LzC/img/rectangle-1.jpg" alt="Logo" />
+        <div class="text-wrapper">LUNOR</div>
+      </div>
+      <div class="div">
+        <div class="div-wrapper"><div class="text-wrapper-2">Home</div></div>
+        <div class="div-wrapper"><div class="text-wrapper-2">Shop</div></div>
+        <div class="div-wrapper"><div class="text-wrapper-2">About</div></div>
+      </div>
+      <div class="frame-wrapper">
+        <div class="frame-2"><div class="text-wrapper-3">Order</div></div>
+      </div>
+    </header>
+
+    <!-- Feature Section -->
+    <div class="feature-section">
+      <div class="feature-intro">
+        <div class="features">
+          <div class="text-wrapper-4">Light Your Mood</div>
+          <p class="p">Find your calm in every scent</p>
+        </div>
+        <p class="at-LUNOR-every">
+          At LUNOR, every candle is more than a scent —<br />it’s a quiet moment captured in wax and flame.<br />Hand-poured
+          in small batches, each piece is crafted with natural soy wax, lead-free cotton wicks, and premium fragrance
+          oils sourced from France.
+        </p>
+        <div class="CTA-BUTTONS">
+          <div class="frame-3"><div class="text-wrapper-5">Order</div></div>
+          <div class="div-wrapper"><div class="text-wrapper-2">About Us</div></div>
+        </div>
+      </div>
+      <img class="img" src="https://c.animaapp.com/h4C20LzC/img/rectangle-2.jpg" alt="Feature Image" />
+    </div>
+
+    <!-- Product Frames -->
+    <div class="frame-4">
+      <div class="frame-5">
+        <div class="frame-6">
+          <img class="rectangle-2" src="https://c.animaapp.com/h4C20LzC/img/rectangle-3.jpg" />
+          <div class="text-wrapper-6">Forest Morning</div>
+        </div>
+        <div class="frame-7">
+          <p class="text-wrapper-7">Inspired by dawn’s stillness — earthy woods and green tea awaken calm and clarity.</p>
+        </div>
+        <div class="frame-8"><div class="frame-9"><div class="text-wrapper-8">Order</div></div></div>
+      </div>
+
+      <div class="frame-5">
+        <div class="frame-6">
+          <img class="rectangle-3" src="https://c.animaapp.com/h4C20LzC/img/rectangle-4@2x.png" />
+          <div class="text-wrapper-9">Cotton Dream</div>
+        </div>
+        <div class="frame-10">
+          <p class="text-wrapper-7">A scent of pure serenity — soft light and quiet mornings in the air.</p>
+        </div>
+        <div class="frame-8"><div class="frame-9"><div class="text-wrapper-8">Order</div></div></div>
+      </div>
+
+      <div class="frame-11">
+        <div class="frame-12">
+          <img class="rectangle-4" src="https://c.animaapp.com/h4C20LzC/img/rectangle-5.jpg" />
+          <div class="text-wrapper-10">Rose Reverie</div>
+        </div>
+        <div class="frame-10">
+          <p class="text-wrapper-7">Elegant roses with warm amber — romantic, refined, and timeless.</p>
+        </div>
+        <div class="frame-8"><div class="frame-9"><div class="text-wrapper-8">Order</div></div></div>
+      </div>
+
+      <div class="frame-13">
+        <div class="frame-14">
+          <img class="rectangle-5" src="https://c.animaapp.com/h4C20LzC/img/rectangle-6.jpg" />
+          <div class="text-wrapper-11">Lavender Mini</div>
+        </div>
+        <div class="frame-10">
+          <p class="text-wrapper-7">Herbal and floral calm — clears the air, soothes the soul.</p>
+        </div>
+        <div class="frame-8"><div class="frame-9"><div class="text-wrapper-8">Order</div></div></div>
+      </div>
+    </div>
+
+    <!-- Promo Image -->
+    <img class="rectangle-6" src="https://c.animaapp.com/h4C20LzC/img/rectangle-9.jpg" />
+
+    <!-- More Section -->
+    <div class="frame-15">
+      <div class="frame-16">
+        <div class="frame-17"><div class="text-wrapper-12">More</div></div>
+        <img class="arrow-right" src="https://c.animaapp.com/h4C20LzC/img/arrow-right.svg" />
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
